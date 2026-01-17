@@ -1,5 +1,7 @@
+require("dotenv").config();
+
 module.exports = {
-  secretKey: 'sdfklsdfslfnlj3j5bj35bj4b4',
-  localDB: 'mongodb://localhost/realestatedb',
-  publicKey: 'aHR0cHM6Ly9hcGkubnBvaW50LmlvLzMyNWJhYjFjMDJkYjQ1YWY3ZjYy'
-}
+  secretKey: process.env.JWT_SECRET || "fallback-secret-for-dev-only",
+  localDB: process.env.MONGODB_URI || "mongodb://localhost/realestatedb",
+  // Remove publicKey entirely - it's used for malicious code execution
+};
